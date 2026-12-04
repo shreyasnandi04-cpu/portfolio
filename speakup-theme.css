@@ -1434,51 +1434,6 @@
 :root .s3-assistant-input button {
   color: rgb(47, 35, 24);
 }
-:root .su-lamp-cap {
-  background-image: linear-gradient(90deg, rgb(74, 46, 16), rgb(201, 140, 58) 45%, rgb(74, 46, 16));
-  background-color: initial;
-  box-shadow: rgba(0, 0, 0, 0.35) 0px 2px 4px;
-}
-:root .su-lamp-wire {
-  background-image: repeating-linear-gradient(rgb(59, 42, 27) 0px, rgb(59, 42, 27) 2px, rgb(110, 82, 56) 2px, rgb(110, 82, 56) 4px);
-  background-color: initial;
-}
-:root .su-shade-inner {
-  fill: url("#suInnerOff");
-}
-:root .su-bulb-glass {
-  fill: url("#suGlassOff");
-}
-:root .su-filament {
-  stroke: rgb(45, 32, 21);
-}
-:root .su-lamp-cone {
-  background-image: radial-gradient(40% 34% at 50% 0%, rgba(255, 224, 160, 0.75), transparent 72%), linear-gradient(rgba(255, 210, 130, 0.3), rgba(255, 210, 130, 0) 85%);
-  background-color: initial;
-}
-:root .su-lamp-cord {
-  border-top-color: currentcolor;
-  border-right-color: currentcolor;
-  border-bottom-color: currentcolor;
-  border-left-color: currentcolor;
-  background-image: initial;
-  background-color: transparent;
-}
-:root .su-lamp-cord:focus-visible {
-  outline-color: rgb(233, 166, 60);
-}
-:root .su-cord-line {
-  background-image: radial-gradient(circle, rgb(226, 181, 110) 0px, rgb(226, 181, 110) 1.4px, rgb(139, 100, 54) 1.5px, rgb(139, 100, 54) 1.9px, transparent 2px);
-  background-color: initial;
-}
-:root .su-cord-knob {
-  background-image: radial-gradient(circle at 35% 30%, rgb(255, 240, 200) 0px, rgb(255, 240, 200) 12%, rgb(240, 185, 91) 30%, rgb(168, 98, 26) 78%, rgb(109, 61, 13));
-  background-color: initial;
-  box-shadow: rgba(0, 0, 0, 0.4) 0px 4px 7px;
-}
-:root .su-lamp-cord:hover .su-cord-knob {
-  box-shadow: rgba(0, 0, 0, 0.4) 0px 4px 7px, rgba(233, 166, 60, 0.2) 0px 0px 0px 5px;
-}
 
 /*
   SpeakUp page only, light mode (lamp on): the app's cream-paper palette.
@@ -2957,52 +2912,4 @@
 }
 :root[data-su-theme="light"] .s3-assistant-input button {
   color: rgb(244, 232, 211);
-}
-:root[data-su-theme="light"] .su-lamp-cap {
-  background-image: linear-gradient(90deg, rgb(242, 227, 202), rgb(184, 127, 50) 45%, rgb(242, 227, 202));
-  background-color: initial;
-  box-shadow: rgba(0, 0, 0, 0.14) 0px 2px 4px;
-}
-:root[data-su-theme="light"] .su-lamp-wire {
-  background-image: repeating-linear-gradient(rgb(242, 228, 204) 0px, rgb(242, 228, 204) 2px, rgb(172, 149, 125) 2px, rgb(172, 149, 125) 4px);
-  background-color: initial;
-}
-:root[data-su-theme="light"] .su-lamp-head {
-  filter: drop-shadow(rgba(0, 0, 0, 0.16) 0px 8px 12px);
-}
-:root[data-su-theme="light"] .su-shade-inner {
-  fill: url("#suInnerOff");
-}
-:root[data-su-theme="light"] .su-bulb-glass {
-  fill: url("#suGlassOff");
-}
-:root[data-su-theme="light"] .su-filament {
-  stroke: rgb(245, 233, 213);
-}
-:root[data-su-theme="light"] .su-lamp-cone {
-  background-image: radial-gradient(40% 34% at 50% 0%, rgba(235, 158, 0, 0.75), transparent 72%), linear-gradient(rgba(235, 150, 0, 0.3), rgba(235, 150, 0, 0) 85%);
-  background-color: initial;
-}
-:root[data-su-theme="light"] .su-lamp-cord {
-  border-top-color: currentcolor;
-  border-right-color: currentcolor;
-  border-bottom-color: currentcolor;
-  border-left-color: currentcolor;
-  background-image: initial;
-  background-color: transparent;
-}
-:root[data-su-theme="light"] .su-lamp-cord:focus-visible {
-  outline-color: rgb(211, 138, 24);
-}
-:root[data-su-theme="light"] .su-cord-line {
-  background-image: radial-gradient(circle, rgb(195, 135, 39) 0px, rgb(195, 135, 39) 1.4px, rgb(139, 100, 54) 1.5px, rgb(139, 100, 54) 1.9px, transparent 2px);
-  background-color: initial;
-}
-:root[data-su-theme="light"] .su-cord-knob {
-  background-image: radial-gradient(circle at 35% 30%, rgb(32, 26, 20) 0px, rgb(32, 26, 20) 12%, rgb(215, 143, 20) 30%, rgb(168, 98, 26) 78%, rgb(238, 219, 186));
-  background-color: initial;
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 4px 7px;
-}
-:root[data-su-theme="light"] .su-lamp-cord:hover .su-cord-knob {
-  box-shadow: rgba(0, 0, 0, 0.16) 0px 4px 7px, rgba(211, 138, 24, 0.2) 0px 0px 0px 5px;
 }

@@ -1,5 +1,5 @@
 /*
-  Pull-cord lamp for the SpeakUp page: drag the cord down and let go (or click /
+  Pull cord for the SpeakUp page: drag the cord down and let go (or click /
   press Enter) to switch between dark (lamp off) and light (lamp on). The new
   theme spreads out of the bulb, or the light retreats back into it, using the
   View Transitions API where available. The choice is kept in localStorage.
@@ -32,16 +32,11 @@
 
   const toggle = () => {
     const turningOn = !isLight();
-    if (turningOn && !reduced()) {
-      lamp.classList.remove("is-flicker");
-      void lamp.offsetWidth;
-      lamp.classList.add("is-flicker");
-    }
     if (!document.startViewTransition || reduced()) {
       apply(turningOn);
       return;
     }
-    const bulb = lamp.querySelector(".su-bulb").getBoundingClientRect();
+    const bulb = lamp.querySelector(".su-cord-knob").getBoundingClientRect();
     const x = bulb.left + bulb.width / 2;
     const y = bulb.top + bulb.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -65,15 +60,16 @@
   const release = (from) => {
     cord.style.setProperty("--pull", "0px");
     if (reduced()) return;
+    const base = parseFloat(getComputedStyle(lamp).getPropertyValue("--cord")) || 118;
     cord.animate(
       [
-        { height: `calc(58px + ${from}px)` },
-        { height: "calc(58px - 8px)", offset: 0.35 },
-        { height: "calc(58px + 4px)", offset: 0.6 },
-        { height: "calc(58px - 2px)", offset: 0.8 },
-        { height: "58px" },
+        { height: `${base + from}px` },
+        { height: `${base - 10}px`, offset: 0.3 },
+        { height: `${base + 5}px`, offset: 0.55 },
+        { height: `${base - 2}px`, offset: 0.78 },
+        { height: `${base}px` },
       ],
-      { duration: 650, easing: "ease-out" }
+      { duration: 700, easing: "ease-out" }
     );
     lamp.animate(
       [{ transform: "rotate(0deg)" }, { transform: "rotate(-4deg)" }, { transform: "rotate(2.5deg)" }, { transform: "rotate(-1deg)" }, { transform: "rotate(0deg)" }],

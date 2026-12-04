@@ -9301,77 +9301,29 @@ body.speakup-v3 {
   .su-cast article:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
 }
 
-/* ===== SpeakUp: pull-cord lamp (light / dark switch) ===== */
+/* ===== SpeakUp: pull cord (light / dark switch) ===== */
+/* A thin cord hangs from under the menu bar with a brass bead on the end.
+   Pull it down and let go: the page switches, spreading out from the bead. */
 .su-lamp {
   --pull: 0px;
+  --cord: 118px;
   position: fixed;
   z-index: 49;
-  top: 81px;
-  right: calc((100vw - min(100vw - 28px, 1280px)) / 2 - 6px);
-  width: 72px;
+  top: 74px;
+  right: calc((100vw - min(100vw - 28px, 1280px)) / 2 + 22px);
+  width: 30px;
   height: 0;
   pointer-events: none;
 }
-.su-lamp-sway { position: absolute; inset: 0; transform-origin: 50% 0; animation: suIdleSway 5.5s ease-in-out infinite; }
-@keyframes suIdleSway { 0%, 100% { transform: rotate(-1.1deg); } 50% { transform: rotate(1.1deg); } }
-
-.su-lamp-cap {
-  position: absolute;
-  left: 26px;
-  top: -3px;
-  width: 20px;
-  height: 7px;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(90deg, #4a2e10, #c98c3a 45%, #4a2e10);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-}
-.su-lamp-wire {
-  position: absolute;
-  left: 35px;
-  top: 3px;
-  width: 2px;
-  height: 20px;
-  background: repeating-linear-gradient(#3b2a1b 0 2px, #6e5238 2px 4px);
-}
-.su-lamp-head {
-  position: absolute;
-  left: 0;
-  top: 22px;
-  width: 72px;
-  height: 60px;
-  overflow: visible;
-  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
-}
-.su-shade-inner { fill: url(#suInnerOff); transition: opacity 500ms ease; }
-.su-bulb-glass { fill: url(#suGlassOff); }
-.su-filament { stroke: #2d2015; opacity: 0.6; }
-.su-bulb { transition: filter 700ms ease; }
-
-.su-lamp-cone {
-  position: absolute;
-  left: 50%;
-  top: 70px;
-  width: 300px;
-  height: 330px;
-  margin-left: -150px;
-  background:
-    radial-gradient(ellipse 40% 34% at 50% 0%, rgba(255, 224, 160, 0.75), transparent 72%),
-    linear-gradient(rgba(255, 210, 130, 0.3), rgba(255, 210, 130, 0) 85%);
-  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
-  opacity: 0;
-  transform: scaleY(0.3);
-  transform-origin: 50% 0;
-  transition: opacity 1100ms ease, transform 1100ms cubic-bezier(.3, .7, .3, 1);
-  mix-blend-mode: multiply;
-}
+.su-lamp-sway { position: absolute; inset: 0; transform-origin: 50% 0; animation: suIdleSway 6s ease-in-out infinite; }
+@keyframes suIdleSway { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
 
 .su-lamp-cord {
   position: absolute;
-  left: 52px;
-  top: 64px;
-  width: 24px;
-  margin-left: -12px;
-  height: calc(58px + var(--pull));
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: calc(var(--cord) + var(--pull));
   padding: 0;
   border: 0;
   background: transparent;
@@ -9381,41 +9333,46 @@ body.speakup-v3 {
   -webkit-tap-highlight-color: transparent;
 }
 .su-lamp-cord:active { cursor: grabbing; }
-.su-lamp-cord:focus-visible { outline: 2px solid #e9a63c; outline-offset: 3px; border-radius: 8px; }
+.su-lamp-cord:focus-visible { outline: 2px solid #e9a63c; outline-offset: 2px; border-radius: 10px; }
 .su-cord-line {
   position: absolute;
-  left: 10px;
+  left: 14px;
   top: 0;
-  bottom: 16px;
-  width: 4px;
-  background: radial-gradient(circle at 50% 50%, #e2b56e 0 1.4px, #8b6436 1.5px 1.9px, transparent 2px) 0 0 / 4px 4.6px repeat-y;
+  bottom: 18px;
+  width: 1.5px;
+  border-radius: 1px;
+  background: linear-gradient(rgba(236, 214, 182, 0), rgba(236, 214, 182, 0.55) 22%, rgba(236, 214, 182, 0.7));
+  box-shadow: 0.5px 0 0 rgba(0, 0, 0, 0.25);
 }
 .su-cord-knob {
   position: absolute;
-  left: 4px;
+  left: 7px;
   bottom: 0;
   width: 16px;
-  height: 18px;
-  border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%;
-  background: radial-gradient(circle at 35% 30%, #fff0c8 0 12%, #f0b95b 30%, #a8621a 78%, #6d3d0d);
-  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  height: 22px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background:
+    radial-gradient(ellipse 30% 22% at 36% 34%, rgba(255, 244, 214, 0.9), transparent 70%),
+    linear-gradient(100deg, #6b4519 0%, #c48a3f 34%, #e7b56a 50%, #a8692a 72%, #5a3510 100%);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.35), inset 0 -2px 3px rgba(60, 30, 5, 0.35);
+  transition: transform 220ms ease, box-shadow 220ms ease;
 }
-.su-lamp-cord:hover .su-cord-knob { transform: translateY(2px); box-shadow: 0 4px 7px rgba(0, 0, 0, 0.4), 0 0 0 5px rgba(233, 166, 60, 0.2); }
-
-/* lamp on = light mode */
-[data-su-theme="light"] .su-shade-inner { fill: url(#suInnerOn); }
-[data-su-theme="light"] .su-bulb-glass { fill: url(#suGlassOn); }
-[data-su-theme="light"] .su-filament { stroke: #ff9d2e; opacity: 1; }
-[data-su-theme="light"] .su-bulb { filter: drop-shadow(0 0 6px rgba(255, 205, 110, 1)) drop-shadow(0 0 18px rgba(255, 180, 70, 0.8)); }
-[data-su-theme="light"] .su-lamp-cone { opacity: 1; transform: scaleY(1); }
-[data-su-theme="light"] .su-lamp-head { filter: drop-shadow(0 8px 12px rgba(120, 70, 20, 0.25)); }
-
-.su-lamp.is-flicker .su-bulb,
-.su-lamp.is-flicker .su-lamp-cone { animation: suFlicker 750ms steps(1, end); }
-@keyframes suFlicker {
-  0% { opacity: 1; } 10% { opacity: 0.25; } 20% { opacity: 1; } 32% { opacity: 0.45; } 44% { opacity: 1; } 100% { opacity: 1; }
+.su-cord-knob::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 6px;
+  height: 4px;
+  margin-left: -3px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #5a3a17, #c9934a, #5a3a17);
 }
+.su-lamp-cord:hover .su-cord-knob { transform: translateY(3px); box-shadow: 0 7px 12px rgba(0, 0, 0, 0.35), inset 0 -2px 3px rgba(60, 30, 5, 0.35), 0 0 0 6px rgba(233, 166, 60, 0.16); }
+
+/* light mode: a darker cord on cream */
+[data-su-theme="light"] .su-cord-line { background: linear-gradient(rgba(70, 50, 30, 0), rgba(70, 50, 30, 0.5) 22%, rgba(70, 50, 30, 0.62)); box-shadow: none; }
+[data-su-theme="light"] .su-cord-knob { box-shadow: 0 6px 10px rgba(90, 55, 20, 0.25), inset 0 -2px 3px rgba(60, 30, 5, 0.3); }
 
 /* the light spreading out of (or back into) the bulb */
 ::view-transition-old(root),
@@ -9428,13 +9385,10 @@ body.speakup-v3 {
 :root[data-su-theme="light"] body .s3-console-scene img { filter: none; }
 
 @media (max-width: 720px) {
-  .su-lamp { top: 68px; right: 12px; transform: scale(0.8); transform-origin: 50% 0; }
-  .su-lamp-cone { width: 220px; margin-left: -110px; height: 240px; }
+  .su-lamp { --cord: 46px; top: 62px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .su-lamp-sway { animation: none; }
-  .su-lamp-cone, .su-bulb, .su-shade-inner { transition: none; }
-  .su-lamp.is-flicker .su-bulb, .su-lamp.is-flicker .su-lamp-cone { animation: none; }
 }
 
 /* Light mode: the menu's active tab as a clean white segment (generated colours made it muddy). */
@@ -9446,3 +9400,12 @@ body.speakup-v3 {
 :root[data-su-theme="light"] body.speakup-v3 .desktop-nav a { color: #6c563d; }
 :root[data-su-theme="light"] body.speakup-v3 .desktop-nav a:hover { color: #2c1e12; }
 :root[data-su-theme="light"] body.speakup-v3 .desktop-nav a.active { color: #a8521a; }
+
+/* Keep the hero's floor label clear of the hanging lamp, and the menu on one line. */
+.speakup-v3 .s3-world-status { right: 86px; }
+@media (max-width: 720px) {
+  .speakup-v3 .s3-world-status { right: 18px; }
+}
+@media (max-width: 1280px) {
+  .speakup-v3 .su-nav-live { display: none; }
+}

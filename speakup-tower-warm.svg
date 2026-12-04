@@ -101,7 +101,7 @@
     }
   </style>
 
-  <rect width="360" height="430" fill="url(#sky-wash)"/>
+  
   <path d="M28 360L180 292L332 360L180 426Z" fill="url(#plaza)" stroke="#7d9672" stroke-opacity="0.35"/>
   <path d="M67 360L180 310L293 360L180 410Z" fill="none" stroke="#dba957" stroke-opacity="0.2"/>
   <path d="M105 360L180 327L255 360L180 393Z" fill="none" stroke="#90aa84" stroke-opacity="0.2"/>
