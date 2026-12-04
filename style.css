@@ -9489,72 +9489,127 @@ body.speakup-v3 {
   .nx-globe .nx-card { transition: none; }
 }
 
-/* ===== CrownDesk: MediNest monitor card ===== */
-.med-mock.md-monitor {
+/* ===== CrownDesk: MediNest clinical / remedy card ===== */
+.med-mock.mn-card {
+  --mn-m: 0;
+  --mn-teal: #4ecdc4;
+  --mn-warm: #f4a261;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
+  padding: 16px;
   place-items: initial;
+  cursor: pointer;
+  isolation: isolate;
+  outline: none;
 }
-.md-head {
+.mn-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(244, 162, 97, 0.2), transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(82, 183, 136, 0.13), transparent 45%),
+    linear-gradient(150deg, #24130a, #2d1709 60%, #1c0f07);
+  opacity: var(--mn-m);
+}
+.mn-card:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+.mn-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 760;
+  color: var(--ink);
 }
-.md-live { display: inline-flex; align-items: center; gap: 8px; }
-.md-live i {
+.mn-mode { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.mn-mode i {
+  flex: none;
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--teal);
-  animation: mdLive 2.4s ease-out infinite;
+  background: var(--mn-teal);
+  transition: background 600ms ease;
+  animation: mnPing 2.2s ease-out infinite;
 }
-.md-bpm { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-.md-bpm b { color: var(--ink); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.md-bpm svg { width: 14px; height: 14px; fill: var(--teal); animation: mdBeat 1.2s ease-in-out infinite; }
-.md-screen {
+.mn-card[data-mode="remedy"] .mn-mode i { background: var(--mn-warm); }
+.mn-mode b { font-weight: 760; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity 200ms ease, transform 200ms ease; }
+.mn-mode b.is-swap { opacity: 0; transform: translateY(-4px); }
+.mn-switch { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.68rem; }
+.mn-switch em { font-style: normal; transition: color 400ms ease; }
+.mn-card[data-mode="clinical"] .mn-switch em:first-child { color: var(--mn-teal); }
+.mn-card[data-mode="remedy"] .mn-switch em:last-child { color: var(--mn-warm); }
+.mn-track {
+  position: relative;
+  width: 30px; height: 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+.mn-knob {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--mn-teal);
+  transform: translateX(calc(var(--mn-m) * 14px));
+  box-shadow: 0 0 8px var(--mn-teal);
+}
+.mn-card[data-mode="remedy"] .mn-knob { background: var(--mn-warm); box-shadow: 0 0 8px var(--mn-warm); }
+.mn-stage {
   position: relative;
   flex: 1 1 auto;
-  min-height: 120px;
+  min-height: 190px;
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(127, 150, 120, 0.08) 1px, transparent 1px) 0 0 / 22px 22px,
-    linear-gradient(180deg, rgba(127, 150, 120, 0.08) 1px, transparent 1px) 0 0 / 22px 22px;
+    linear-gradient(90deg, rgba(78, 205, 196, 0.05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, rgba(78, 205, 196, 0.05) 1px, transparent 1px) 0 0 / 22px 22px;
 }
-.md-ecg { position: absolute; inset: 10px 0; width: 100%; height: calc(100% - 20px); overflow: visible; }
-.md-trace {
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.mn-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mn-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-.md-trace-base { opacity: 0.22; }
-.md-trace-scan {
-  stroke-width: 2.4;
-  stroke-dasharray: 170 830;
-  stroke-dashoffset: 1000;
-  filter: drop-shadow(0 0 4px var(--teal));
-  animation: mdScan 2.4s linear infinite;
+.mn-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(42, 34, 27, 0.9);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 760;
+  transition: transform 260ms ease, opacity 220ms ease, border-color 500ms ease;
 }
-.md-monitor .module-grid { position: static; margin-top: auto; }
-@keyframes mdScan { to { stroke-dashoffset: 0; } }
-@keyframes mdBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } }
-@keyframes mdLive {
-  0% { box-shadow: 0 0 0 0 rgba(127, 170, 150, 0.5); }
-  100% { box-shadow: 0 0 0 8px rgba(127, 170, 150, 0); }
+.mn-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mn-chip i {
+  flex: none;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--mn-teal);
+  transition: background 500ms ease, border-radius 500ms ease, transform 500ms ease;
+}
+.mn-card[data-mode="remedy"] .mn-chip { border-color: rgba(244, 162, 97, 0.3); background: rgba(61, 31, 10, 0.72); }
+.mn-card[data-mode="remedy"] .mn-chip i { background: #52b788; border-radius: 0 60% 0 60%; transform: rotate(-10deg); }
+.mn-chip.is-flip { opacity: 0; transform: rotateX(70deg); }
+@keyframes mnPing {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.28); }
+  100% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
 }
 @media (max-width: 560px) {
-  .md-screen { min-height: 104px; }
-  .md-monitor .module-grid span { font-size: 0.76rem; padding: 9px; }
+  .mn-chips { grid-template-columns: repeat(2, 1fr); }
+  .mn-switch em { display: none; }
+  .mn-stage { min-height: 160px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .md-trace-scan, .md-bpm svg, .md-live i { animation: none; }
-  .md-trace-scan { stroke-dasharray: none; }
+  .mn-mode i { animation: none; }
+  .mn-chip, .mn-mode b { transition: none; }
 }
