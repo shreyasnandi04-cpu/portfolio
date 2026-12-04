@@ -9488,3 +9488,73 @@ body.speakup-v3 {
   .nx-hud i { animation: none; }
   .nx-globe .nx-card { transition: none; }
 }
+
+/* ===== CrownDesk: MediNest monitor card ===== */
+.med-mock.md-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  place-items: initial;
+}
+.md-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 760;
+}
+.md-live { display: inline-flex; align-items: center; gap: 8px; }
+.md-live i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal);
+  animation: mdLive 2.4s ease-out infinite;
+}
+.md-bpm { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.md-bpm b { color: var(--ink); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.md-bpm svg { width: 14px; height: 14px; fill: var(--teal); animation: mdBeat 1.2s ease-in-out infinite; }
+.md-screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(127, 150, 120, 0.08) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(180deg, rgba(127, 150, 120, 0.08) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.md-ecg { position: absolute; inset: 10px 0; width: 100%; height: calc(100% - 20px); overflow: visible; }
+.md-trace {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.md-trace-base { opacity: 0.22; }
+.md-trace-scan {
+  stroke-width: 2.4;
+  stroke-dasharray: 170 830;
+  stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 4px var(--teal));
+  animation: mdScan 2.4s linear infinite;
+}
+.md-monitor .module-grid { position: static; margin-top: auto; }
+@keyframes mdScan { to { stroke-dashoffset: 0; } }
+@keyframes mdBeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 30% { transform: scale(1); } }
+@keyframes mdLive {
+  0% { box-shadow: 0 0 0 0 rgba(127, 170, 150, 0.5); }
+  100% { box-shadow: 0 0 0 8px rgba(127, 170, 150, 0); }
+}
+@media (max-width: 560px) {
+  .md-screen { min-height: 104px; }
+  .md-monitor .module-grid span { font-size: 0.76rem; padding: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-trace-scan, .md-bpm svg, .md-live i { animation: none; }
+  .md-trace-scan { stroke-dasharray: none; }
+}
