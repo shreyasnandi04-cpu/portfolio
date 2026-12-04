@@ -304,13 +304,11 @@
           </div>
         </div>
         <div class="product-visual-card reveal" data-tilt>
-          <div class="network-mock">
-            <span class="person p1"></span><span class="person p2"></span><span class="person p3"></span><span class="person p4"></span>
-            <div class="network-line nl1"></div>
-            <div class="network-line nl2"></div>
-            <div class="network-line nl3"></div>
-            <div class="chat-card">Munich students - story shared today</div>
-            <div class="chat-card second">Student profile verified</div>
+          <div class="network-mock nx-globe" id="nxGlobe" role="img" aria-label="A globe linking students from nine cities to Munich, then zooming in on the local groups they can join">
+            <canvas aria-hidden="true"></canvas>
+            <div class="nx-hud" aria-hidden="true"><i></i><b>Students from 9 cities</b></div>
+            <div class="chat-card nx-card" aria-hidden="true">Munich students · story shared today</div>
+            <div class="chat-card second nx-card" aria-hidden="true">Student profile verified</div>
           </div>
         </div>
       </div>
@@ -409,5 +407,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="nexora-globe.js"></script>
 </body>
 </html>
