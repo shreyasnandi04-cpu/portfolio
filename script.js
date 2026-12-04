@@ -245,11 +245,12 @@
   const homePage = document.body.classList.contains("home-redesign");
   const getPalette = () => {
     if (speakUpPage) {
+      // The SpeakUp app's palette: aged gold, moss, teal, coral, gold sheen.
       return [
         [233, 166, 60],
-        [105, 185, 137],
-        [111, 159, 206],
-        [201, 130, 115],
+        [127, 176, 105],
+        [111, 176, 168],
+        [224, 112, 90],
         [246, 207, 140],
       ];
     }
@@ -332,7 +333,7 @@
           const darkTheme = doc.dataset.theme === "dark";
           const alpha = (1 - dist / 150) * (darkTheme ? 0.22 : 0.15);
           const lineColor = speakUpPage
-            ? "105, 185, 137"
+            ? "233, 166, 60"
             : homePage
               ? "102, 128, 110"
               : darkTheme
